@@ -9,6 +9,10 @@
 #include "lamp_controller.h"
 #include "led/single_led.h"
 
+#if CONFIG_BREAD_COMPACT_WIFI_LCD_BUNNY_FACE
+#include "bunny_face_display.h"
+#endif
+
 #include <esp_log.h>
 #include <driver/i2c_master.h>
 #include <esp_lcd_panel_vendor.h>
@@ -118,7 +122,11 @@ private:
 #ifdef  LCD_TYPE_GC9A01_SERIAL
         panel_config.vendor_config = &gc9107_vendor_config;
 #endif
+#if CONFIG_BREAD_COMPACT_WIFI_LCD_BUNNY_FACE
+        display_ = new BunnyFaceDisplay(panel_io, panel,
+#else
         display_ = new SpiLcdDisplay(panel_io, panel,
+#endif
                                     DISPLAY_WIDTH, DISPLAY_HEIGHT, DISPLAY_OFFSET_X, DISPLAY_OFFSET_Y, DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y, DISPLAY_SWAP_XY);
     }
 

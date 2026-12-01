@@ -867,6 +867,16 @@ choice DISPLAY_LCD_TYPE
         bool "Custom LCD (自定义屏幕参数)"
 endchoice
 
+config BREAD_COMPACT_WIFI_LCD_BUNNY_FACE
+    bool "Show animated bunny face instead of chat messages"
+    depends on BOARD_TYPE_BREAD_COMPACT_WIFI_LCD
+    default y if LCD_GC9A01_240X240
+    help
+        Replace the chat UI with a full-screen bunny face (blinking eyes, nose,
+        happy mouth that moves while speaking). Designed for the 240x240 round
+        GC9A01 panel. System messages such as Wi-Fi setup hints and activation
+        codes are still shown in a small bubble.
+
 choice WK_BOARD_TYPE
     depends on BOARD_TYPE_WK_ESP32S3_DEV
     prompt "BOARD_TYPE_WK_ESP32S3_DEV"
